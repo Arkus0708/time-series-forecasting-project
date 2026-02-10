@@ -80,11 +80,13 @@ preds = model(X_test_t).detach().numpy()
 mae = mean_absolute_error(y_test, preds)
 rmse = mean_squared_error(y_test, preds) ** 0.5
 
+print("Model evaluation completed")
 print("MAE:", mae)
 print("RMSE:", rmse)
 
 # -------------------------
 # Baseline ARIMA
 # -------------------------
+
 arima = ARIMA(data["target"], order=(5,1,0)).fit()
 print("ARIMA baseline completed")
